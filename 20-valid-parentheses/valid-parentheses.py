@@ -1,28 +1,25 @@
 class Solution:
     def isValid(self, s: str) -> bool:
-        l=[]
+        stack = []
 
         for i in s:
-            if i=="(" or i=="[" or i=="{":
-                l.append(i)
+            if i == "(" or i == "[" or i == "{":
+                stack.append(i)
 
-            elif len(l)!=0 and i==")" and l[-1]=="(":
-                l.pop()
+            elif stack and i == ")" and stack[-1] == "(":
+                stack.pop()
 
-            elif len(l)!=0 and i=="]" and l[-1]=="[":
-                l.pop()
+            elif stack and i == "]" and stack[-1] == "[":
+                stack.pop()
 
-            elif len(l)!=0 and i=="}" and l[-1]=="{":
-                l.pop()
+            elif stack and i == "}" and stack[-1] == "{":
+                stack.pop()
 
             else:
                 return False
 
-        if len(l)==0:
+        if len(stack) == 0:
             return True
 
         return False
-
-
-            
-            
+        
